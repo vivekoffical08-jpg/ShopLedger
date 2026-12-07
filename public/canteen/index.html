@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#193e35"><title>Canteen counter · Shop Ledger</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="brand"><b aria-hidden="true">SL</b> Shop Ledger <span>/ Campus canteen</span></div></header>
+<main><nav aria-label="Canteen screens"><button data-view="counter">Counter</button><button data-view="accounts">Student accounts</button><button data-view="today">Today</button></nav>
+<p id="notice" role="status"></p>
+<section id="counter"><h1>Canteen counter</h1><div class="grid"><form id="sale" class="card"><h2>New order</h2>
+<label>Student name or roll number<input id="student" required maxlength="80" list="names" placeholder="e.g. Ravi · 024"></label><datalist id="names"></datalist>
+<label>Order details<input id="items" required maxlength="180" placeholder="e.g. Dosa + chai"></label>
+<div class="pair"><label>Bill amount (₹)<input type="number" inputmode="decimal" id="bill" min=".01" max="999999" step=".01" required placeholder="0"></label><label>Paid now (₹)<input type="number" inputmode="decimal" id="paid" min="0" max="999999" step=".01" required value="0"></label></div>
+<button class="primary">Save order</button></form>
+<aside class="receipt"><h2>Order slip</h2><div class="line"><span>Bill total</span><strong id="previewBill"></strong></div><div class="line"><span>Paid now</span><strong id="previewPaid"></strong></div><hr><small>Due on this order</small><output id="due"></output></aside></div></section>
+<section id="accounts" hidden><h1>Student accounts</h1><div class="card"><label>Choose account<select id="account"></select></label><div id="accountDetails" hidden><p class="balance">Outstanding <strong id="balance"></strong></p><form id="repay"><label>Repayment (₹)<input id="amount" type="number" inputmode="decimal" min=".01" step=".01" required></label><button class="primary">Record payment</button></form><h2>Account history</h2><div id="history"></div></div></div></section>
+<section id="today" hidden><h1>Today</h1><p id="date"></p><div class="stats"><article>Total sales today<strong id="sales"></strong></article><article>Received today<strong id="received"></strong></article><article>Outstanding across all days<strong id="outstanding"></strong></article></div></section>
+<footer>Entries stay in this browser on this device. <span id="offline"></span></footer></main></body></html>
